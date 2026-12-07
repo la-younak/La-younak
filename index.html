@@ -38,6 +38,9 @@
             }
         }
     </script>
+    <link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121212">
+    
 </head>
 <body class="bg-charcoal text-white font-cairo min-h-screen flex flex-col items-center justify-between px-4 py-6 antialiased selection:bg-neon selection:text-charcoal">
 
@@ -519,5 +522,36 @@
         // تشغيل استرجاع البيانات عند تحميل الصفحة
         window.addEventListener('DOMContentLoaded', loadSavedCustomerData);
     </script>
+    <!-- زر تثبيت التطبيق -->
+<button id="installBtn" style="display:none; position:fixed; bottom:20px; left:50%; transform:translateX(-50%); background:#ffffff; color:#121212; font-weight:bold; padding:12px 24px; border-radius:9999px; box-shadow:0 4px 15px rgba(0,0,0,0.4); z-index:9999; border:none; cursor:pointer; font-family:inherit;">
+  📲 ثبّت تطبيق لعيونك
+</button>
+
+<script>
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js');
+  }
+
+  let deferredPrompt;
+  const installBtn = document.getElementById('installBtn');
+
+  window.addEventListener('beforeinstallprompt', (e) => {
+    e.preventDefault();
+    deferredPrompt = e;
+    installBtn.style.display = 'block';
+  });
+
+  installBtn.addEventListener('click', async () => {
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
+      if (outcome === 'accepted') {
+        installBtn.style.display = 'none';
+      }
+      deferredPrompt = null;
+    }
+  });
+</script>
+    
 </body>
 </html>
