@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لعيونك | التوصيل السريع</title>
+
+  <!-- خط Cairo العربي الحديث -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+          },
+          colors: {
+            charcoal: '#0b0e11',
+            surface: '#14191f',
+            inputbg: '#1b222a',
+            borderdark: '#26303b',
+            neon: '#00e65b',
+            neonhover: '#00cc50',
+          },
+          boxShadow: {
+            neon: '0 0 22px rgba(0, 230, 91, 0.35)',
+            'neon-sm': '0 0 12px rgba(0, 230, 91, 0.22)',
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-charcoal text-white font-cairo min-h-screen flex flex-col items-center justify-between px-4 py-6 antialiased selection:bg-neon selection:text-charcoal">
+
+  <!-- الحاوية الرئيسية -->
+  <main class="w-full max-w-md mx-auto flex-1 flex flex-col justify-center">
+
+    <!-- الهيدر والشعار -->
+    <header class="text-center mb-6">
+      <div class="relative inline-flex items-center justify-center w-24 h-24 rounded-full bg-surface border-2 border-white shadow-neon mb-3">
+        <span class="text-5xl select-none" role="img" aria-label="دراجة توصيل">🛵</span>
+        <span class="absolute -bottom-1 -left-1 w-5 h-5 rounded-full bg-neon border-2 border-charcoal animate-pulse"></span>
+      </div>
+      <h1 class="text-4xl font-black tracking-tight text-white mb-1">لعيونك</h1>
+      <p class="text-neon text-sm sm:text-base font-bold">اطلب وتمنى طلبك من عنا — التوصيل السريع</p>
+    </header>
+
+    <!-- بطاقة الطلب -->
+    <section class="bg-surface border border-borderdark rounded-3xl p-5 sm:p-6 shadow-2xl">
+
+      <!-- اختيار نوع الطلب (شبكة 2x2) -->
+      <div class="mb-5">
+        <label class="block text-sm font-bold text-white mb-2.5">شو حابب تطلب اليوم؟</label>
+        <div id="categoryGrid" class="grid grid-cols-2 gap-2.5">
+          <button type="button" data-category="أكل ومطاعم 🍔"
+            class="cat-btn flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border-2 border-neon bg-neon/15 text-white font-bold text-sm shadow-neon-sm transition-all duration-200 active:scale-95">
+            <span>أكل ومطاعم</span>
+            <span>🍔</span>
+          </button>
+          <button type="button" data-category="سوبرماركت 🛒"
+            class="cat-btn flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border-2 border-borderdark bg-inputbg text-gray-300 hover:border-gray-500 font-semibold text-sm transition-all duration-200 active:scale-95">
+            <span>سوبرماركت</span>
+            <span>🛒</span>
+          </button>
+          <button type="button" data-category="صيدلية 💊"
+            class="cat-btn flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border-2 border-borderdark bg-inputbg text-gray-300 hover:border-gray-500 font-semibold text-sm transition-all duration-200 active:scale-95">
+            <span>صيدلية</span>
+            <span>💊</span>
+          </button>
+          <button type="button" data-category="توصيل غرض 📦"
+            class="cat-btn flex items-center justify-center gap-1.5 py-3 px-2 rounded-2xl border-2 border-borderdark bg-inputbg text-gray-300 hover:border-gray-500 font-semibold text-sm transition-all duration-200 active:scale-95">
+            <span>توصيل غرض</span>
+            <span>📦</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- نموذج الطلب -->
+      <form id="orderForm" class="space-y-4" novalidate>
+
+        <!-- اسم الزبون (اختياري) -->
+        <div>
+          <label for="customerName" class="block text-sm font-bold text-white mb-1.5">
+            الاسم <span class="text-xs text-gray-400 font-normal">(اختياري)</span>
+          </label>
+          <input
+            type="text"
+            id="customerName"
+            placeholder="مثال: أحمد"
+            autocomplete="name"
+            class="w-full bg-inputbg border border-borderdark focus:border-neon focus:ring-1 focus:ring-neon rounded-2xl px-4 py-3 text-white placeholder-gray-500 text-sm outline-none transition-colors"
+          />
+        </div>
+
+        <!-- تفاصيل الطلب (مطلوب) -->
+        <div>
+          <label for="orderDetails" class="block text-sm font-bold text-white mb-1.5">
+            تفاصيل الطلب <span class="text-neon">*</span>
+          </label>
+          <textarea
+            id="orderDetails"
+            rows="3"
+            placeholder="اكتب شو بدك بالتفصيل (ومن أي محل إذا بتحب)..."
+            class="w-full bg-inputbg border border-borderdark focus:border-neon focus:ring-1 focus:ring-neon rounded-2xl px-4 py-3 text-white placeholder-gray-500 text-sm outline-none transition-colors resize-y"
+          ></textarea>
+        </div>
+
+        <!-- العنوان وتحديد الموقع -->
+        <div>
+          <label for="customerAddress" class="block text-sm font-bold text-white mb-1.5">
+            العنوان <span class="text-neon">*</span>
+          </label>
+          <input
+            type="text"
+            id="customerAddress"
+            placeholder="الشارع، البناء، الطابق..."
+            autocomplete="street-address"
+            class="w-full bg-inputbg border border-borderdark focus:border-neon focus:ring-1 focus:ring-neon rounded-2xl px-4 py-3 text-white placeholder-gray-500 text-sm outline-none transition-colors"
+          />
+
+          <!-- زر تحديد الموقع عبر GPS -->
+          <button
+            type="button"
+            id="gpsBtn"
+            class="mt-2.5 w-full py-2.5 px-4 rounded-2xl border border-dashed border-neon text-neon hover:bg-neon/10 font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-colors active:scale-95"
+          >
+            <span>📍 إضافة موقعي الحالي (GPS)</span>
+          </button>
+
+          <!-- حالة تحديد الموقع -->
+          <p id="gpsStatus" class="hidden text-xs font-semibold mt-2 px-1"></p>
+        </div>
+
+        <!-- فاصل وأزرار الإرسال المباشر عبر واتساب -->
+        <div class="pt-3 border-t border-borderdark">
+          <p class="text-center text-xs font-semibold text-gray-400 mb-3">
+            اختر المندوب لإرسال الطلب مباشرة عبر واتساب:
+          </p>
+
+          <div class="grid grid-cols-2 gap-3">
+            <!-- رابط واتساب مباشر إلى لؤي -->
+            <a
+              id="waLoayLink"
+              href="https://wa.me/963986752473"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-send-link w-full bg-neon hover:bg-neonhover text-charcoal font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-neon-sm transition-all duration-150 active:scale-95 flex items-center justify-center gap-1.5 no-underline"
+            >
+              <span>إرسال إلى لؤي</span>
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.312.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/>
+              </svg>
+            </a>
+
+            <!-- رابط واتساب مباشر إلى عبدالله -->
+            <a
+              id="waAbdullahLink"
+              href="https://wa.me/963980368203"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="wa-send-link w-full bg-neon hover:bg-neonhover text-charcoal font-black text-sm sm:text-base py-3.5 px-3 rounded-2xl shadow-neon-sm transition-all duration-150 active:scale-95 flex items-center justify-center gap-1.5 no-underline"
+            >
+              <span>إرسال إلى عبدالله</span>
+              <svg class="w-5 h-5 fill-current shrink-0" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.766.469 3.484 1.344 5l-1.406 5.156 5.281-1.391c1.469.797 3.109 1.219 4.75 1.219 5.516 0 9.969-4.453 9.969-9.969S17.547 2 12.031 2zm5.813 14.094c-.25.703-1.438 1.344-2 1.422-.516.078-1.188.109-1.922-.125-.453-.141-1.031-.344-1.766-.656-3.109-1.344-5.141-4.5-5.297-4.703-.156-.203-1.266-1.688-1.266-3.219 0-1.531.797-2.281 1.078-2.594.281-.312.625-.391.828-.391.203 0 .422.016.609.016.188 0 .453-.078.703.531.25.609.859 2.109.938 2.266.078.156.125.344.016.547-.109.203-.156.344-.312.531-.156.188-.328.406-.469.547-.156.156-.328.328-.141.641.188.312.828 1.375 1.781 2.219 1.234 1.094 2.266 1.438 2.578 1.594.312.156.5.125.688-.078.188-.203.797-.922 1.016-1.25.219-.328.422-.266.719-.156.297.109 1.875.891 2.203 1.047.328.156.547.234.625.375.078.141.078.812-.172 1.516z"/>
+              </svg>
+            </a>
+          </div>
+
+          <!-- رسالة الخطأ المدمجة أسفل أزرار الإرسال -->
+          <div id="inlineError" class="hidden mt-3 p-3 rounded-2xl bg-red-500/15 border border-red-500/50 text-red-300 text-xs sm:text-sm font-bold flex items-center gap-2" role="alert">
+            <span>⚠️</span>
+            <span id="inlineErrorText">يرجى تعبئة الحقول المطلوبة أولاً.</span>
+          </div>
+        </div>
+      </form>
+
+    </section>
+  </main>
+
+  <!-- الفوتر -->
+  <footer class="mt-6 text-center text-xs text-gray-500 font-semibold">
+    © 2026 لعيونك للتوصيل السريع
+  </footer>
+
+  <!-- منطق التطبيق -->
+  <script>
+    // المتغيرات الأساسية لحالة الطلب
+    let selectedCategory = "أكل ومطاعم 🍔";
+    let gpsMapLink = "";
+
+    // أرقام المندوبين
+    const DRIVERS = {
+      loay: { phone: "963986752473", name: "لؤي" },
+      abdullah: { phone: "963980368203", name: "عبدالله" }
+    };
+
+    // عناصر الواجهة
+    const categoryButtons = document.querySelectorAll(".cat-btn");
+    const nameInput = document.getElementById("customerName");
+    const detailsInput = document.getElementById("orderDetails");
+    const addressInput = document.getElementById("customerAddress");
+    const gpsBtn = document.getElementById("gpsBtn");
+    const gpsStatus = document.getElementById("gpsStatus");
+    const waLoayLink = document.getElementById("waLoayLink");
+    const waAbdullahLink = document.getElementById("waAbdullahLink");
+    const inlineError = document.getElementById("inlineError");
+    const inlineErrorText = document.getElementById("inlineErrorText");
+
+    // بناء نص رسالة الواتساب لمندوب محدد
+    function buildWhatsappUrl(phone, driverName) {
+      const customerName = nameInput.value.trim();
+      const orderDetails = detailsInput.value.trim();
+      const customerAddress = addressInput.value.trim();
+
+      let message = `مرحباً ${driverName}، عندي طلب جديد من *لعيونك* 🛵\n\n`;
+      message += `📌 *نوع الطلب:* ${selectedCategory}\n`;
+      if (customerName) {
+        message += `👤 *الاسم:* ${customerName}\n`;
+      }
+      if (orderDetails) {
+        message += `📝 *التفاصيل:* ${orderDetails}\n`;
+      }
+      if (customerAddress) {
+        message += `🏠 *العنوان:* ${customerAddress}\n`;
+      }
+      if (gpsMapLink) {
+        message += `📍 *الموقع على الخريطة:* ${gpsMapLink}\n`;
+      }
+
+      return `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+    }
+
+    // تحديث روابط الواتساب للزرّين تلقائياً
+    function updateWhatsappLinks() {
+      waLoayLink.href = buildWhatsappUrl(DRIVERS.loay.phone, DRIVERS.loay.name);
+      waAbdullahLink.href = buildWhatsappUrl(DRIVERS.abdullah.phone, DRIVERS.abdullah.name);
+    }
+
+    // إظهار وإخفاء رسالة الخطأ أسفل الأزرار
+    function showError(message) {
+      inlineErrorText.textContent = message;
+      inlineError.classList.remove("hidden");
+    }
+
+    function hideError() {
+      inlineError.classList.add("hidden");
+      detailsInput.classList.remove("border-red-500");
+      addressInput.classList.remove("border-red-500");
+    }
+
+    // التحقق من الحقول عند الضغط على أي من زرّي الواتساب
+    function handleWhatsappClick(event) {
+      updateWhatsappLinks();
+
+      const orderDetails = detailsInput.value.trim();
+      const customerAddress = addressInput.value.trim();
+
+      if (!orderDetails && !customerAddress && !gpsMapLink) {
+        event.preventDefault();
+        detailsInput.classList.add("border-red-500");
+        addressInput.classList.add("border-red-500");
+        showError("يرجى كتابة تفاصيل الطلب والعنوان (أو تحديد موقعك عبر GPS) أولاً.");
+        detailsInput.focus();
+        return;
+      }
+
+      if (!orderDetails) {
+        event.preventDefault();
+        detailsInput.classList.add("border-red-500");
+        showError("يرجى كتابة تفاصيل الطلب أولاً.");
+        detailsInput.focus();
+        return;
+      }
+
+      if (!customerAddress && !gpsMapLink) {
+        event.preventDefault();
+        addressInput.classList.add("border-red-500");
+        showError("يرجى كتابة العنوان أو تحديد موقعك عبر GPS.");
+        addressInput.focus();
+        return;
+      }
+
+      hideError();
+    }
+
+    // ربط حدث الضغط بروابط الواتساب
+    waLoayLink.addEventListener("click", handleWhatsappClick);
+    waAbdullahLink.addEventListener("click", handleWhatsappClick);
+
+    // تفعيل اختيار نوع الطلب وتحديث الروابط
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        categoryButtons.forEach((b) => {
+          b.classList.remove("border-neon", "bg-neon/15", "text-white", "font-bold", "shadow-neon-sm");
+          b.classList.add("border-borderdark", "bg-inputbg", "text-gray-300", "font-semibold");
+        });
+
+        btn.classList.remove("border-borderdark", "bg-inputbg", "text-gray-300", "font-semibold");
+        btn.classList.add("border-neon", "bg-neon/15", "text-white", "font-bold", "shadow-neon-sm");
+        selectedCategory = btn.getAttribute("data-category");
+        updateWhatsappLinks();
+      });
+    });
+
+    // تحديث الروابط تلقائياً أثناء الكتابة في أي حقل
+    [nameInput, detailsInput, addressInput].forEach((input) => {
+      input.addEventListener("input", () => {
+        updateWhatsappLinks();
+        if (detailsInput.value.trim()) {
+          detailsInput.classList.remove("border-red-500");
+        }
+        if (addressInput.value.trim()) {
+          addressInput.classList.remove("border-red-500");
+        }
+        if (detailsInput.value.trim() && (addressInput.value.trim() || gpsMapLink)) {
+          hideError();
+        }
+      });
+    });
+
+    // جلب الموقع الجغرافي عبر GPS
+    gpsBtn.addEventListener("click", () => {
+      gpsStatus.classList.remove("hidden", "text-neon", "text-red-400", "text-gray-400");
+
+      if (!navigator.geolocation) {
+        gpsStatus.textContent = "⚠️ متصفحك ما بيدعم تحديد الموقع، يرجى كتابة العنوان يدوياً.";
+        gpsStatus.classList.add("text-red-400");
+        return;
+      }
+
+      gpsStatus.textContent = "⏳ جاري تحديد موقعك الحالي...";
+      gpsStatus.classList.add("text-gray-400");
+      gpsBtn.disabled = true;
+
+      navigator.geolocation.getCurrentPosition(
+        (position) => {
+          const lat = position.coords.latitude;
+          const lng = position.coords.longitude;
+          gpsMapLink = `https://maps.google.com/?q=${lat},${lng}`;
+
+          gpsStatus.textContent = "✅ تم حفظ موقعك بنجاح! رح ينبعت رابط الخريطة مع الطلب.";
+          gpsStatus.classList.remove("text-gray-400");
+          gpsStatus.classList.add("text-neon");
+
+          addressInput.classList.remove("border-red-500");
+          if (detailsInput.value.trim()) hideError();
+          updateWhatsappLinks();
+          gpsBtn.disabled = false;
+        },
+        () => {
+          gpsStatus.textContent = "⚠️ ما قدرنا نحدد الموقع. تأكد من تفعيل الـ GPS أو اكتب العنوان يدوياً.";
+          gpsStatus.classList.remove("text-gray-400");
+          gpsStatus.classList.add("text-red-400");
+          gpsBtn.disabled = false;
+        },
+        { enableHighAccuracy: true, timeout: 10000 }
+      );
+    });
+
+    // تهيئة الروابط عند فتح الصفحة
+    updateWhatsappLinks();
+  </script>
+</body>
+</html>
