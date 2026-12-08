@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#0e1013">
+    <meta name="theme-color" content="#111214">
     <title>تكرم للتوصيل - TEKRAM</title>
 
     <link rel="manifest" href="manifest.json">
     <link rel="icon" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
 
-    <!-- التقاط إشارة تثبيت التطبيق بأول تحميل للصفحة -->
     <script>
         window.deferredPrompt = null;
         window.addEventListener('beforeinstallprompt', function (e) {
@@ -19,7 +18,6 @@
         });
     </script>
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
 
     <style>
@@ -30,26 +28,12 @@
             -webkit-tap-highlight-color: transparent;
         }
 
-        :root {
-            --bg: #0e1013;
-            --card: #181b20;
-            --input: #22262e;
-            --border: #2f3540;
-            --neon: #00e65b;
-            --neon-dark: #00c44d;
-            --text: #ffffff;
-            --muted: #b0b7c3;
-            --warn-bg: rgba(245, 158, 11, 0.12);
-            --warn-border: rgba(245, 158, 11, 0.35);
-            --warn-text: #fcd34d;
-        }
-
         body {
             font-family: 'Cairo', Tahoma, Arial, sans-serif;
-            background-color: var(--bg);
-            color: var(--text);
+            background-color: #111214;
+            color: #ffffff;
             min-height: 100vh;
-            padding: 18px 14px 30px;
+            padding: 18px 14px 32px;
             line-height: 1.5;
         }
 
@@ -59,15 +43,15 @@
             margin: 0 auto;
         }
 
-        /* الهيدر */
+        /* الهيدر واللوغو */
         header {
             text-align: center;
             margin-bottom: 18px;
         }
 
         .logo-img {
-            width: 118px;
-            height: 118px;
+            width: 120px;
+            height: 120px;
             object-fit: contain;
             background: #ffffff;
             border-radius: 22px;
@@ -76,30 +60,13 @@
             margin-bottom: 10px;
         }
 
-        .fallback-title {
-            display: none;
-            margin-bottom: 8px;
-        }
-
-        .fallback-title h1 {
-            font-size: 32px;
-            font-weight: 800;
-            letter-spacing: 2px;
-        }
-
-        .fallback-title p {
-            font-size: 18px;
-            color: var(--neon);
-            font-weight: 700;
-        }
-
         .area-badge {
             display: inline-flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             background: rgba(0, 230, 91, 0.12);
-            border: 1px solid rgba(0, 230, 91, 0.38);
+            border: 1px solid rgba(0, 230, 91, 0.4);
             color: #d9ffe8;
             padding: 8px 16px;
             border-radius: 999px;
@@ -109,12 +76,12 @@
 
         /* البطاقات */
         .card {
-            background: var(--card);
-            border: 1px solid var(--border);
+            background: #1a1c20;
+            border: 1px solid #2c3038;
             border-radius: 20px;
             padding: 18px;
             margin-bottom: 16px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.3);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3);
         }
 
         .section-title {
@@ -131,31 +98,30 @@
         .section-note {
             font-size: 13px;
             font-weight: 600;
-            color: var(--muted);
+            color: #9ca3af;
         }
 
-        /* شبكة من عمودين */
         .grid-2 {
             display: grid;
             grid-template-columns: 1fr 1fr;
             gap: 10px;
         }
 
-        /* أزرار الاتصال المباشر بالأعلى */
+        /* أزرار الاتصال المباشر */
         .call-btn {
             display: flex;
             align-items: center;
             justify-content: center;
             gap: 8px;
             text-decoration: none;
-            background: var(--input);
-            border: 1.5px solid var(--neon);
+            background: #23262c;
+            border: 1.5px solid #00e65b;
             color: #ffffff;
             font-size: 17px;
             font-weight: 800;
             padding: 14px 10px;
             border-radius: 14px;
-            transition: transform 0.12s, background 0.15s;
+            transition: transform 0.12s;
         }
 
         .call-btn:active {
@@ -173,9 +139,7 @@
         }
 
         label {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
+            display: block;
             font-size: 17px;
             font-weight: 700;
             color: #e5e7eb;
@@ -184,8 +148,8 @@
 
         input, textarea {
             width: 100%;
-            background: var(--input);
-            border: 1.5px solid var(--border);
+            background: #23262c;
+            border: 1.5px solid #323741;
             border-radius: 14px;
             padding: 14px 16px;
             color: #ffffff;
@@ -193,16 +157,14 @@
             font-size: 17px;
             font-weight: 600;
             outline: none;
-            transition: border-color 0.15s, box-shadow 0.15s;
         }
 
         input::placeholder, textarea::placeholder {
             color: #8b93a1;
-            font-weight: 600;
         }
 
         input:focus, textarea:focus {
-            border-color: var(--neon);
+            border-color: #00e65b;
             box-shadow: 0 0 0 3px rgba(0, 230, 91, 0.2);
         }
 
@@ -211,10 +173,10 @@
             min-height: 105px;
         }
 
-        /* أزرار الخيارات (نوع الطلب والمنطقة) */
+        /* أزرار الاختيار */
         .choice-btn {
-            background: var(--input);
-            border: 1.5px solid var(--border);
+            background: #23262c;
+            border: 1.5px solid #323741;
             color: #e5e7eb;
             font-family: inherit;
             font-size: 16px;
@@ -222,7 +184,6 @@
             padding: 14px 10px;
             border-radius: 14px;
             cursor: pointer;
-            transition: all 0.15s;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -230,20 +191,16 @@
         }
 
         .choice-btn.active {
-            background: var(--neon);
-            border-color: var(--neon);
-            color: #0b0d10;
+            background: #00e65b;
+            border-color: #00e65b;
+            color: #111214;
             font-weight: 800;
         }
 
-        .choice-btn:active {
-            transform: scale(0.97);
-        }
-
-        /* صندوق الـ GPS */
+        /* قسم الـ GPS المؤقت */
         .gps-box {
-            background: rgba(34, 38, 46, 0.65);
-            border: 1px dashed var(--border);
+            background: rgba(35, 38, 44, 0.7);
+            border: 1px dashed #3a404d;
             border-radius: 16px;
             padding: 14px;
             margin-bottom: 16px;
@@ -267,18 +224,18 @@
         .gps-tag {
             font-size: 12px;
             font-weight: 700;
-            background: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            color: var(--warn-text);
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
             padding: 3px 10px;
             border-radius: 999px;
         }
 
         .gps-btn {
             width: 100%;
-            background: var(--input);
+            background: #23262c;
             border: 1.5px solid rgba(0, 230, 91, 0.55);
-            color: var(--neon);
+            color: #00e65b;
             font-family: inherit;
             font-size: 16px;
             font-weight: 800;
@@ -330,9 +287,9 @@
         /* أزرار إرسال واتساب */
         .send-btn {
             width: 100%;
-            background: var(--neon);
+            background: #00e65b;
             border: none;
-            color: #0b0d10;
+            color: #111214;
             font-family: inherit;
             font-size: 18px;
             font-weight: 800;
@@ -344,20 +301,19 @@
             justify-content: center;
             gap: 8px;
             box-shadow: 0 6px 18px rgba(0, 230, 91, 0.22);
-            transition: transform 0.12s, background 0.15s;
         }
 
         .send-btn:active {
             transform: scale(0.97);
-            background: var(--neon-dark);
+            background: #00c44d;
         }
 
         /* تنبيه التأكيد */
         .notice-box {
             margin-top: 14px;
-            background: var(--warn-bg);
-            border: 1px solid var(--warn-border);
-            color: var(--warn-text);
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
             border-radius: 14px;
             padding: 13px 14px;
             text-align: center;
@@ -367,10 +323,6 @@
         }
 
         /* أزرار الفوتر */
-        footer {
-            margin-top: 6px;
-        }
-
         .footer-btn {
             font-family: inherit;
             font-size: 16px;
@@ -382,22 +334,17 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            transition: transform 0.12s;
-        }
-
-        .footer-btn:active {
-            transform: scale(0.97);
         }
 
         .btn-install {
             background: rgba(0, 230, 91, 0.14);
             border: 1.5px solid rgba(0, 230, 91, 0.5);
-            color: var(--neon);
+            color: #00e65b;
         }
 
         .btn-share {
-            background: var(--card);
-            border: 1.5px solid var(--border);
+            background: #1a1c20;
+            border: 1.5px solid #323741;
             color: #ffffff;
         }
 
@@ -410,7 +357,7 @@
             display: none;
             position: fixed;
             inset: 0;
-            background: rgba(0, 0, 0, 0.78);
+            background: rgba(0, 0, 0, 0.8);
             z-index: 100;
             align-items: center;
             justify-content: center;
@@ -422,8 +369,8 @@
         }
 
         .modal-box {
-            background: var(--card);
-            border: 1.5px solid var(--border);
+            background: #1a1c20;
+            border: 1.5px solid #323741;
             border-radius: 20px;
             padding: 20px;
             width: 100%;
@@ -440,13 +387,13 @@
         .modal-head h3 {
             font-size: 19px;
             font-weight: 800;
-            color: var(--neon);
+            color: #00e65b;
         }
 
         .modal-close {
             background: transparent;
             border: none;
-            color: var(--muted);
+            color: #9ca3af;
             font-size: 22px;
             cursor: pointer;
             padding: 4px 10px;
@@ -459,5 +406,224 @@
             margin-bottom: 16px;
         }
 
+        .modal-body p {
+            margin-bottom: 10px;
+        }
 
-        
+        .modal-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+
+        <!-- اللوغو ومنطقة التوصيل -->
+        <header>
+            <img src="logo.png" alt="تكرم للتوصيل - TEKRAM" class="logo-img">
+            <div>
+                <span class="area-badge">📍 التوصيل ضمن صيدنايا ومعرة صيدنايا</span>
+            </div>
+        </header>
+
+        <!-- 1. الاتصال المباشر أول شي -->
+        <section class="card">
+            <div class="section-title">
+                <span>📞 للطلب السريع (اتصال مباشر)</span>
+            </div>
+            <div class="grid-2">
+                <a href="tel:0986752473" class="call-btn">📞 اتصال بـ لؤي</a>
+                <a href="tel:0980368203" class="call-btn">📞 اتصال بـ عبدالله</a>
+            </div>
+        </section>
+
+        <!-- 2. تفاصيل الطلب قبل الموقع -->
+        <section class="card">
+            <div class="section-title">
+                <span>📦 شو بدك بالطلب؟</span>
+            </div>
+
+            <div class="field">
+                <label>نوع الطلب</label>
+                <div class="grid-2">
+                    <button type="button" class="choice-btn order-type-btn active" data-type="مطعم / أكل 🍔">🍔 مطعم / أكل</button>
+                    <button type="button" class="choice-btn order-type-btn" data-type="سوبرماركت / أغراض 🛒">🛒 سوبرماركت</button>
+                    <button type="button" class="choice-btn order-type-btn" data-type="صيدلية / أدوية 💊">💊 صيدلية</button>
+                    <button type="button" class="choice-btn order-type-btn" data-type="طرد / مشوار خاص 📦">📦 طرد / مشوار</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="orderDetails">اكتب تفاصيل الطلب</label>
+                <textarea id="orderDetails" placeholder="مثال: شو بدك بالضبط، ومن أي مطعم أو محل..."></textarea>
+            </div>
+        </section>
+
+        <!-- 3. الموقع وبيانات الزبون -->
+        <section class="card">
+            <div class="section-title">
+                <span>📍 الموقع وبياناتك</span>
+                <span class="section-note">تُحفظ تلقائياً</span>
+            </div>
+
+            <div class="field">
+                <label>المنطقة</label>
+                <div class="grid-2">
+                    <button type="button" class="choice-btn area-btn active" data-area="صيدنايا">📍 صيدنايا</button>
+                    <button type="button" class="choice-btn area-btn" data-area="معرة صيدنايا">📍 معرة صيدنايا</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="customerAddress">العنوان بالتفصيل</label>
+                <input type="text" id="customerAddress" placeholder="الحارة، البناء، الطابق، أقرب علامة...">
+            </div>
+
+            <!-- الـ GPS المؤقت (لا يُحفظ للمرة التانية أبداً) -->
+            <div class="gps-box">
+                <div class="gps-header">
+                    <span class="gps-title">إرفاق موقع GPS (اختياري)</span>
+                    <span class="gps-tag">🔒 مؤقت ولا يُحفظ</span>
+                </div>
+                <button type="button" id="gpsBtn" class="gps-btn">
+                    <span id="gpsIcon">📍</span>
+                    <span id="gpsText">تحديد موقعي الحالي (لهالطلب فقط)</span>
+                </button>
+                <div id="locationStatus" class="gps-status">
+                    <span>✔️ تم التقاط الموقع لهالطلب فقط</span>
+                    <button type="button" id="clearGps" class="gps-clear">إلغاء ✕</button>
+                </div>
+            </div>
+
+            <div class="field">
+                <label for="customerName">الاسم</label>
+                <input type="text" id="customerName" placeholder="اكتب اسمك">
+            </div>
+
+            <div class="field">
+                <label for="customerPhone">رقم الموبايل</label>
+                <input type="tel" id="customerPhone" dir="ltr" style="text-align: right;" placeholder="09xxxxxxxx">
+            </div>
+        </section>
+
+        <!-- 4. الإرسال عبر واتساب -->
+        <section class="card">
+            <div class="section-title">
+                <span>💬 إرسال الطلب عبر واتساب</span>
+            </div>
+            <div class="grid-2">
+                <button type="button" id="sendLuayBtn" class="send-btn">💬 إرسال لـ لؤي</button>
+                <button type="button" id="sendAbdullahBtn" class="send-btn">💬 إرسال لـ عبدالله</button>
+            </div>
+            <div class="notice-box">
+                ⚠️ ملاحظة مهمة: بعد إرسال الطلب على واتساب، يُرجى الاتصال بأحد الرقمين بالأعلى لتأكيد استلام الطلب بأسرع وقت.
+            </div>
+        </section>
+
+        <!-- 5. التثبيت والمشاركة -->
+        <footer>
+            <div class="grid-2" id="footerGrid">
+                <button type="button" id="installAppBtn" class="footer-btn btn-install">📲 تثبيت التطبيق</button>
+                <button type="button" id="shareAppBtn" class="footer-btn btn-share">🔗 مشاركة التطبيق</button>
+            </div>
+        </footer>
+
+    </div>
+
+    <!-- نافذة تعليمات التثبيت -->
+    <div id="installModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>📲 تثبيت تطبيق «تكرم»</h3>
+                <button type="button" class="modal-close" data-close="installModal">✕</button>
+            </div>
+            <div class="modal-body">
+                <p>• <strong>أندرويد (Chrome):</strong> اضغط النقاط الثلاث <strong>(⋮)</strong> بالأعلى ← اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+                <p>• <strong>آيفون (Safari):</strong> اضغط زر المشاركة <strong>(⬆️)</strong> بالأسفل ← اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+            </div>
+            <button type="button" class="send-btn" data-close="installModal">تمام</button>
+        </div>
+    </div>
+
+    <!-- نافذة مشاركة التطبيق -->
+    <div id="shareModal" class="modal-overlay">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3>🔗 مشاركة تطبيق «تكرم»</h3>
+                <button type="button" class="modal-close" data-close="shareModal">✕</button>
+            </div>
+            <div class="modal-actions">
+                <button type="button" id="shareWhatsappBtn" class="send-btn">💬 إرسال الرابط عبر واتساب</button>
+                <button type="button" id="copyLinkBtn" class="footer-btn btn-share">📋 <span id="copyLinkText">نسخ رابط التطبيق</span></button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // تسجيل Service Worker بدون كاش قديم
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', function () {
+                navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+            });
+        }
+
+        function safeGet(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
+        var REPS = {
+            luay: { whatsapp: '963986752473' },
+            abdullah: { whatsapp: '963980368203' }
+        };
+
+        var STORAGE_KEYS = {
+            name: 'tekram_customer_name',
+            phone: 'tekram_customer_phone',
+            address: 'tekram_customer_address',
+            area: 'tekram_customer_area'
+        };
+
+        // متغير الـ GPS مؤقت فقط (لا ينحفظ أبداً في localStorage)
+        var currentTempGps = null;
+        var selectedOrderType = 'مطعم / أكل 🍔';
+        var selectedArea = 'صيدنايا';
+
+        var detailsInput = document.getElementById('orderDetails');
+        var addressInput = document.getElementById('customerAddress');
+        var nameInput = document.getElementById('customerName');
+        var phoneInput = document.getElementById('customerPhone');
+
+        var orderTypeBtns = document.querySelectorAll('.order-type-btn');
+        var areaBtns = document.querySelectorAll('.area-btn');
+
+        var gpsBtn = document.getElementById('gpsBtn');
+        var gpsIcon = document.getElementById('gpsIcon');
+        var gpsText = document.getElementById('gpsText');
+        var locationStatus = document.getElementById('locationStatus');
+        var clearGpsBtn = document.getElementById('clearGps');
+
+        var sendLuayBtn = document.getElementById('sendLuayBtn');
+        var sendAbdullahBtn = document.getElementById('sendAbdullahBtn');
+        var installAppBtn = document.getElementById('installAppBtn');
+        var shareAppBtn = document.getElementById('shareAppBtn');
+        var shareWhatsappBtn = document.getElementById('shareWhatsappBtn');
+        var copyLinkBtn = document.getElementById('copyLinkBtn');
+        var copyLinkText = document.getElementById('copyLinkText');
+
+        // استعادة الاسم والرقم والعنوان والمنطقة فقط
+        if (safeGet(STORAGE_KEYS.name)) nameInput.value = safeGet(STORAGE_KEYS.name);
+        if (safeGet(STORAGE_KEYS.phone)) phoneInput.value = safeGet(STORAGE_KEYS.phone);
+        if (safeGet(STORAGE_KEYS.address)) addressInput.value = safeGet(STORAGE_KEYS.address);
+
+        var savedArea = safeGet(STORAGE_KEYS.area);
+        if (savedArea) {
+            selectedArea = savedArea;
+            areaBtns.forEach(function (b) {
+                b.classList.toggle('active', b.getAttribute('data-area') === savedArea);
+            }
