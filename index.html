@@ -7,8 +7,17 @@
     <title>تكرم للتوصيل - TEKRAM</title>
 
     <link rel="manifest" href="manifest.json">
-    <link rel="icon" type="image/png" href="logo.png">
+    <link rel="icon" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
+
+    <!-- التقاط إشارة التثبيت بأول تحميل للصفحة -->
+    <script>
+        window.deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            window.deferredPrompt = e;
+        });
+    </script>
 
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
@@ -48,7 +57,7 @@
         <!-- الهيدر واللوغو -->
         <header class="text-center mb-5">
             <img src="logo.png" alt="تكرم للتوصيل - TEKRAM"
-                 class="w-44 max-h-28 object-contain mx-auto mb-2 rounded-xl"
+                 class="w-28 h-28 object-contain mx-auto mb-2.5 rounded-2xl bg-white p-1.5 shadow-lg"
                  onerror="this.style.display='none'; document.getElementById('fallbackTitle').classList.remove('hidden');">
 
             <div id="fallbackTitle" class="hidden mb-2">
@@ -226,7 +235,7 @@
         </div>
     </div>
 
-    <!-- نافذة منبثقة لمشاركة التطبيق (احتياطية إذا المتصفح ما دعم المشاركة المباشرة) -->
+    <!-- نافذة منبثقة لمشاركة التطبيق -->
     <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
         <div class="bg-surface border border-gray-700 rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-2xl">
             <div class="flex items-center justify-between">
@@ -295,7 +304,6 @@
         const copyLinkBtn = document.getElementById('copyLinkBtn');
         const copyLinkText = document.getElementById('copyLinkText');
 
-        // فتح وإغلاق النوافذ المنبثقة
         function openModal(id) {
             const el = document.getElementById(id);
             if (!el) return;
@@ -319,12 +327,10 @@
             });
         });
 
-        // استعادة البيانات المحفوظة (الاسم، الهاتف، العنوان اليدوي فقط)
         if (safeGet(STORAGE_KEYS.name)) nameInput.value = safeGet(STORAGE_KEYS.name);
         if (safeGet(STORAGE_KEYS.phone)) phoneInput.value = safeGet(STORAGE_KEYS.phone);
         if (safeGet(STORAGE_KEYS.address)) addressInput.value = safeGet(STORAGE_KEYS.address);
 
-        // اختيار نوع الطلب
         orderTypeBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 selectedOrderType = btn.dataset.type;
@@ -337,7 +343,6 @@
             });
         });
 
-        // تصفير الـ GPS
         function resetGps() {
             currentTempGps = null;
             locationStatus.classList.add('hidden');
@@ -380,7 +385,4 @@
             );
         });
 
-        clearGpsBtn.addEventListener('click', resetGps);
-
-        // إرسال الطلب عبر واتساب
-        functio
+        clearGpsBtn.addEventListener('click', re
