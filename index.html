@@ -150,7 +150,7 @@
                         placeholder="اكتب طلبك بالتفصيل واسم المحل أو المطعم..."></textarea>
                 </div>
 
-                <!-- أزرار الإرسال عبر واتساب (لؤي وعبدالله) -->
+                <!-- أزرار الإرسال عبر واتساب -->
                 <div class="space-y-2.5 pt-1">
                     <p class="text-xs font-bold text-gray-300 text-center">إرسال الطلب عبر واتساب إلى:</p>
                     <div class="grid grid-cols-2 gap-2.5">
@@ -167,7 +167,7 @@
                     </div>
                 </div>
 
-                <!-- تنبيه مهم بتأكيد الطلب عبر الاتصال -->
+                <!-- تنبيه تأكيد الطلب عبر الاتصال -->
                 <div class="bg-yellow-500/10 border border-yellow-500/30 rounded-xl p-3 text-center">
                     <p class="text-xs text-yellow-300 font-bold leading-relaxed">
                         ⚠️ ملاحظة مهمة: بعد إرسال الطلب على واتساب، يُرجى الاتصال مباشرة لتأكيد استلام الطلب بأسرع وقت.
@@ -191,47 +191,56 @@
             </form>
         </main>
 
-        <!-- التذييل: مشاركة وتثبيت التطبيق -->
+        <!-- التذييل: أزرار التثبيت والمشاركة -->
         <footer class="mt-5 pb-2 text-center space-y-2.5">
             <div class="flex gap-2">
+                <!-- زر تثبيت التطبيق (ظاهر دايماً ويختفي فقط داخل التطبيق المثبت) -->
+                <button type="button" id="installAppBtn"
+                    class="flex-1 bg-neon/15 hover:bg-neon/25 text-neon font-bold py-2.5 px-4 rounded-xl border border-neon/40 text-xs transition flex items-center justify-center gap-1.5">
+                    <span>📲</span>
+                    <span>تثبيت التطبيق</span>
+                </button>
                 <button type="button" id="shareAppBtn"
                     class="flex-1 bg-surfaceLight hover:bg-gray-800 text-gray-200 font-semibold py-2.5 px-4 rounded-xl border border-gray-800 text-xs transition flex items-center justify-center gap-1.5">
                     <span>🔗</span>
                     <span>مشاركة التطبيق</span>
                 </button>
-                <button type="button" id="installAppBtn"
-                    class="hidden flex-1 bg-neon/15 hover:bg-neon/25 text-neon font-bold py-2.5 px-4 rounded-xl border border-neon/40 text-xs transition flex items-center justify-center gap-1.5">
-                    <span>📲</span>
-                    <span>تثبيت التطبيق</span>
-                </button>
             </div>
 
-            <div class="bg-surface/50 border border-gray-800/50 rounded-xl p-3 text-[11px] text-gray-400 leading-relaxed">
-                💡 لتثبيت تطبيق <strong class="text-white">«تكرم»</strong> على موبايلك: اضغط على خيارات المتصفح ثم <strong class="text-neon">«إضافة إلى الشاشة الرئيسية»</strong>.
+            <!-- تعليمات التثبيت اليدوي (تظهر عند الحاجة على آيفون أو متصفح واتساب) -->
+            <div id="installGuide" class="hidden bg-surface border border-neon/30 rounded-xl p-3 text-xs text-gray-300 leading-relaxed text-right">
+                <p class="font-bold text-neon mb-1">📲 طريقة تثبيت «تكرم» على موبايلك:</p>
+                <p>• <strong>أندرويد (Chrome):</strong> اضغط على النقاط الثلاث <strong>(⋮)</strong> أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+                <p>• <strong>آيفون (Safari):</strong> اضغط على زر المشاركة <strong>(⬆️)</strong> أسفل الشاشة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
             </div>
         </footer>
 
     </div>
 
     <script>
-        // أرقام المندوبين (بصيغة واتساب الدولية)
+        // تسجيل Service Worker لتفعيل ميزة تثبيت التطبيق (PWA)
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('./sw.js').catch(() => {});
+            });
+        }
+
+        // أرقام المندوبين
         const REPS = {
             luay: { name: 'لؤي', whatsapp: '963986752473' },
             abdullah: { name: 'عبدالله', whatsapp: '963980368203' }
         };
 
-        // مفاتيح الحفظ المحلي (فقط الاسم، الرقم، والعنوان اليدوي — بدون GPS)
+        // مفاتيح الحفظ المحلي (الاسم، الرقم، والعنوان اليدوي فقط — بدون GPS)
         const STORAGE_KEYS = {
             name: 'tekram_customer_name',
             phone: 'tekram_customer_phone',
             address: 'tekram_customer_address'
         };
 
-        // متغير مؤقت بالذاكرة فقط للـ GPS (ينمسح تلقائياً بعد الإرسال أو تحديث الصفحة)
         let currentTempGps = null;
         let selectedOrderType = 'مطعم / أكل 🍔';
 
-        // عناصر الصفحة
         const form = document.getElementById('orderForm');
         const nameInput = document.getElementById('customerName');
         const phoneInput = document.getElementById('customerPhone');
@@ -249,13 +258,14 @@
         const sendAbdullahBtn = document.getElementById('sendAbdullahBtn');
         const shareAppBtn = document.getElementById('shareAppBtn');
         const installAppBtn = document.getElementById('installAppBtn');
+        const installGuide = document.getElementById('installGuide');
 
-        // 1. استعادة البيانات المحفوظة (الاسم + الرقم + العنوان اليدوي فقط)
+        // استعادة البيانات المحفوظة
         if (localStorage.getItem(STORAGE_KEYS.name)) nameInput.value = localStorage.getItem(STORAGE_KEYS.name);
         if (localStorage.getItem(STORAGE_KEYS.phone)) phoneInput.value = localStorage.getItem(STORAGE_KEYS.phone);
         if (localStorage.getItem(STORAGE_KEYS.address)) addressInput.value = localStorage.getItem(STORAGE_KEYS.address);
 
-        // 2. اختيار نوع الطلب
+        // اختيار نوع الطلب
         orderTypeBtns.forEach(btn => {
             btn.addEventListener('click', () => {
                 selectedOrderType = btn.dataset.type;
@@ -268,7 +278,7 @@
             });
         });
 
-        // 3. إعادة تصفير الـ GPS للوضع الافتراضي
+        // تصفير الـ GPS
         function resetGps() {
             currentTempGps = null;
             locationStatus.classList.add('hidden');
@@ -278,7 +288,7 @@
             gpsText.textContent = 'تحديد موقعي الحالي (لهالطلب فقط)';
         }
 
-        // 4. التقاط الموقع عبر GPS لمرة واحدة (بدون حفظ)
+        // التقاط الـ GPS مؤقتاً بدون حفظ
         gpsBtn.addEventListener('click', () => {
             if (!navigator.geolocation) {
                 alert('عذراً، جهازك أو المتصفح لا يدعم تحديد الموقع GPS.');
@@ -314,7 +324,7 @@
 
         clearGpsBtn.addEventListener('click', resetGps);
 
-        // 5. دالة إرسال الطلب لواتساب
+        // إرسال الطلب عبر واتساب
         function sendOrder(rep) {
             if (!form.reportValidity()) return;
 
@@ -323,7 +333,6 @@
             const address = addressInput.value.trim();
             const details = detailsInput.value.trim();
 
-            // حفظ الاسم والرقم والعنوان اليدوي فقط (بدون GPS)
             localStorage.setItem(STORAGE_KEYS.name, name);
             localStorage.setItem(STORAGE_KEYS.phone, phone);
             localStorage.setItem(STORAGE_KEYS.address, address);
@@ -342,10 +351,8 @@
             message += `📝 *التفاصيل:*\n${details}\n`;
             message += `-------------------------`;
 
-            const whatsappUrl = `https://wa.me/${rep.whatsapp}?text=${encodeURIComponent(message)}`;
-            window.open(whatsappUrl, '_blank');
+            window.open(`https://wa.me/${rep.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
 
-            // تصفير الـ GPS وتفاصيل الطلب فوراً بعد الإرسال
             resetGps();
             detailsInput.value = '';
         }
@@ -353,7 +360,7 @@
         sendLuayBtn.addEventListener('click', () => sendOrder(REPS.luay));
         sendAbdullahBtn.addEventListener('click', () => sendOrder(REPS.abdullah));
 
-        // 6. مشاركة التطبيق
+        // مشاركة التطبيق
         shareAppBtn.addEventListener('click', async () => {
             const currentUrl = window.location.href;
             const shareData = {
@@ -363,9 +370,7 @@
             };
 
             if (navigator.share) {
-                try {
-                    await navigator.share(shareData);
-                } catch (e) {}
+                try { await navigator.share(shareData); } catch (e) {}
             } else {
                 try {
                     await navigator.clipboard.writeText(currentUrl);
@@ -376,21 +381,24 @@
             }
         });
 
-        // 7. دعم زر التثبيت المباشر (PWA)
-        let deferredPrompt;
+        // منطق زر تثبيت التطبيق الذكي (PWA)
+        let deferredPrompt = null;
+
+        // إخفاء الزر تلقائياً فقط إذا الزبون فاتح التطبيق المثبّت أصلاً
+        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
+        if (isStandalone) {
+            installAppBtn.classList.add('hidden');
+        }
+
         window.addEventListener('beforeinstallprompt', (e) => {
             e.preventDefault();
             deferredPrompt = e;
-            installAppBtn.classList.remove('hidden');
         });
 
-        installAppBtn.addEventListener('click', async () => {
-            if (!deferredPrompt) return;
-            deferredPrompt.prompt();
-            await deferredPrompt.userChoice;
-            deferredPrompt = null;
+        window.addEventListener('appinstalled', () => {
             installAppBtn.classList.add('hidden');
+            installGuide.classList.add('hidden');
+            deferredPrompt = null;
         });
-    </script>
-</body>
-</html>
+
+        installAppBtn.addEventListener('click', async
