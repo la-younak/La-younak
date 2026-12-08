@@ -1,15 +1,17 @@
 {
+  "id": "./",
   "name": "تكرم للتوصيل - TEKRAM",
   "short_name": "تكرم",
-  "start_url": "./index.html",
+  "start_url": "./",
+  "scope": "./",
   "display": "standalone",
   "background_color": "#111214",
   "theme_color": "#111214",
   "icons": [
     {
       "src": "logo.png",
-      "sizes": "512x512",
-      "type": "image/png"
+      "sizes": "512x512 1024x1024 2048x2048",
+      "purpose": "any maskable"
     }
   ]
 }
