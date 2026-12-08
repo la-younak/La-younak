@@ -1,261 +1,648 @@
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#111214">
-<title>تكرم للتوصيل - TEKRAM</title>
-<link rel="manifest" href="manifest.json">
-<link rel="icon" href="logo.png">
-<link rel="apple-touch-icon" href="logo.png">
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
-<script>
-window.dp = null;
-window.addEventListener('beforeinstallprompt', function(e){ e.preventDefault(); window.dp = e; });
-</script>
-<style>
-*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
-body{font-family:'Cairo',Tahoma,Arial,sans-serif;background:#111214;color:#fff;padding:16px 14px 30px;line-height:1.5}
-.wrap{max-width:480px;margin:0 auto}
-header{text-align:center;margin-bottom:16px}
-.logo{width:116px;height:116px;object-fit:contain;background:#fff;border-radius:22px;padding:6px;margin-bottom:10px}
-.badge{display:inline-block;background:rgba(0,230,91,.13);border:1px solid rgba(0,230,91,.4);color:#d9ffe8;padding:8px 16px;border-radius:999px;font-size:16px;font-weight:700}
-.card{background:#1a1c20;border:1px solid #2c3038;border-radius:20px;padding:16px;margin-bottom:14px}
-.ttl{font-size:18px;font-weight:800;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
-.sub{font-size:13px;color:#9ca3af;font-weight:600}
-.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.call{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;background:#23262c;border:1.5px solid #00e65b;color:#fff;font-size:17px;font-weight:800;padding:14px 10px;border-radius:14px}
-.fld{margin-bottom:14px}.fld:last-child{margin-bottom:0}
-label{display:block;font-size:17px;font-weight:700;color:#e5e7eb;margin-bottom:7px}
-input,textarea{width:100%;background:#23262c;border:1.5px solid #323741;border-radius:14px;padding:14px;color:#fff;font-family:inherit;font-size:17px;font-weight:600;outline:none}
-input:focus,textarea:focus{border-color:#00e65b}
-textarea{min-height:100px;resize:vertical}
-.opt{background:#23262c;border:1.5px solid #323741;color:#e5e7eb;font-family:inherit;font-size:16px;font-weight:700;padding:14px 8px;border-radius:14px;cursor:pointer}
-.opt.on{background:#00e65b;border-color:#00e65b;color:#111214;font-weight:800}
-.gbox{background:#20232a;border:1px dashed #3a404d;border-radius:16px;padding:13px;margin-bottom:14px}
-.ghdr{display:flex;justify-content:space-between;align-items:center;gap:6px;margin-bottom:10px;flex-wrap:wrap}
-.gtag{font-size:12px;font-weight:700;background:rgba(245,158,11,.14);border:1px solid rgba(245,158,11,.35);color:#fcd34d;padding:3px 9px;border-radius:999px}
-.gbtn{width:100%;background:#23262c;border:1.5px solid #00e65b;color:#00e65b;font-family:inherit;font-size:16px;font-weight:800;padding:13px;border-radius:13px;cursor:pointer}
-.gst{display:none;margin-top:10px;background:rgba(0,230,91,.13);border:1px solid rgba(0,230,91,.4);border-radius:12px;padding:10px;font-size:15px;font-weight:700;color:#d9ffe8;justify-content:space-between;align-items:center}
-.gst.show{display:flex}
-.gclr{background:rgba(239,68,68,.2);border:1px solid rgba(239,68,68,.5);color:#fca5a5;font-family:inherit;font-size:14px;font-weight:800;padding:5px 10px;border-radius:8px;cursor:pointer}
-.send{width:100%;background:#00e65b;border:none;color:#111214;font-family:inherit;font-size:18px;font-weight:800;padding:16px 10px;border-radius:15px;cursor:pointer}
-.warn{margin-top:12px;background:rgba(245,158,11,.12);border:1px solid rgba(245,158,11,.35);color:#fcd34d;border-radius:14px;padding:12px;text-align:center;font-size:15px;font-weight:700}
-.fbtn{font-family:inherit;font-size:16px;font-weight:800;padding:14px 10px;border-radius:14px;cursor:pointer}
-.bi{background:rgba(0,230,91,.14);border:1.5px solid #00e65b;color:#00e65b}
-.bs{background:#1a1c20;border:1.5px solid #323741;color:#fff}
-.hide{display:none!important}
-.mod{display:none;position:fixed;inset:0;background:rgba(0,0,0,.8);z-index:99;align-items:center;justify-content:center;padding:16px}
-.mod.open{display:flex}
-.mbox{background:#1a1c20;border:1.5px solid #323741;border-radius:20px;padding:18px;width:100%;max-width:390px}
-.mh{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
-.mh h3{font-size:19px;color:#00e65b}
-.mx{background:none;border:none;color:#9ca3af;font-size:22px;cursor:pointer;padding:2px 8px}
-.mb{font-size:16px;color:#e5e7eb;line-height:1.7;margin-bottom:14px}
-.mb p{margin-bottom:8px}
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#111214">
+    <title>تكرم للتوصيل - TEKRAM</title>
+
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" href="logo.png">
+    <link rel="apple-touch-icon" href="logo.png">
+
+    <script>
+        window.deferredPrompt = null;
+        window.addEventListener('beforeinstallprompt', function (e) {
+            e.preventDefault();
+            window.deferredPrompt = e;
+        });
+    </script>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            font-family: 'Cairo', Tahoma, Arial, sans-serif;
+            background-color: #111214;
+            color: #ffffff;
+            min-height: 100vh;
+            padding: 16px 14px 32px;
+            line-height: 1.5;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 480px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 16px;
+        }
+
+        .logo-img {
+            width: 120px;
+            height: 120px;
+            object-fit: contain;
+            background: #ffffff;
+            border-radius: 22px;
+            padding: 6px;
+            margin-bottom: 10px;
+        }
+
+        .area-badge {
+            display: inline-block;
+            background: rgba(0, 230, 91, 0.13);
+            border: 1px solid rgba(0, 230, 91, 0.4);
+            color: #d9ffe8;
+            padding: 8px 16px;
+            border-radius: 999px;
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .card {
+            background: #1a1c20;
+            border: 1px solid #2c3038;
+            border-radius: 20px;
+            padding: 16px;
+            margin-bottom: 14px;
+        }
+
+        .section-title {
+            font-size: 18px;
+            font-weight: 800;
+            color: #ffffff;
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 8px;
+        }
+
+        .section-note {
+            font-size: 13px;
+            font-weight: 600;
+            color: #9ca3af;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+        }
+
+        .call-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            text-decoration: none;
+            background: #23262c;
+            border: 1.5px solid #00e65b;
+            color: #ffffff;
+            font-size: 17px;
+            font-weight: 800;
+            padding: 14px 10px;
+            border-radius: 14px;
+        }
+
+        .field {
+            margin-bottom: 14px;
+        }
+
+        .field:last-child {
+            margin-bottom: 0;
+        }
+
+        label {
+            display: block;
+            font-size: 17px;
+            font-weight: 700;
+            color: #e5e7eb;
+            margin-bottom: 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            background: #23262c;
+            border: 1.5px solid #323741;
+            border-radius: 14px;
+            padding: 14px;
+            color: #ffffff;
+            font-family: inherit;
+            font-size: 17px;
+            font-weight: 600;
+            outline: none;
+        }
+
+        input:focus, textarea:focus {
+            border-color: #00e65b;
+        }
+
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+
+        .choice-btn {
+            background: #23262c;
+            border: 1.5px solid #323741;
+            color: #e5e7eb;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 700;
+            padding: 14px 8px;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        .choice-btn.active {
+            background: #00e65b;
+            border-color: #00e65b;
+            color: #111214;
+            font-weight: 800;
+        }
+
+        .gps-box {
+            background: #20232a;
+            border: 1px dashed #3a404d;
+            border-radius: 16px;
+            padding: 13px;
+            margin-bottom: 14px;
+        }
+
+        .gps-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 6px;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+        }
+
+        .gps-tag {
+            font-size: 12px;
+            font-weight: 700;
+            background: rgba(245, 158, 11, 0.14);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+            padding: 3px 9px;
+            border-radius: 999px;
+        }
+
+        .gps-btn {
+            width: 100%;
+            background: #23262c;
+            border: 1.5px solid #00e65b;
+            color: #00e65b;
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 13px;
+            border-radius: 13px;
+            cursor: pointer;
+        }
+
+        .gps-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+
+        .gps-status {
+            display: none;
+            margin-top: 10px;
+            background: rgba(0, 230, 91, 0.13);
+            border: 1px solid rgba(0, 230, 91, 0.4);
+            border-radius: 12px;
+            padding: 10px;
+            font-size: 15px;
+            font-weight: 700;
+            color: #d9ffe8;
+            justify-content: space-between;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .gps-status.show {
+            display: flex;
+        }
+
+        .gps-clear {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #fca5a5;
+            font-family: inherit;
+            font-size: 14px;
+            font-weight: 800;
+            padding: 5px 10px;
+            border-radius: 8px;
+            cursor: pointer;
+        }
+
+        .send-btn {
+            width: 100%;
+            background: #00e65b;
+            border: none;
+            color: #111214;
+            font-family: inherit;
+            font-size: 18px;
+            font-weight: 800;
+            padding: 16px 10px;
+            border-radius: 15px;
+            cursor: pointer;
+        }
+
+        .notice-box {
+            margin-top: 12px;
+            background: rgba(245, 158, 11, 0.12);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #fcd34d;
+            border-radius: 14px;
+            padding: 12px;
+            text-align: center;
+            font-size: 15px;
+            font-weight: 700;
+        }
+
+        .footer-btn {
+            font-family: inherit;
+            font-size: 16px;
+            font-weight: 800;
+            padding: 14px 10px;
+            border-radius: 14px;
+            cursor: pointer;
+        }
+
+        .btn-install {
+            background: rgba(0, 230, 91, 0.14);
+            border: 1.5px solid #00e65b;
+            color: #00e65b;
+        }
+
+        .btn-share {
+            background: #1a1c20;
+            border: 1.5px solid #323741;
+            color: #ffffff;
+        }
+
+        .hide {
+            display: none !important;
+        }
+
+        .modal-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 99;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+        }
+
+        .modal-overlay.open {
+            display: flex;
+        }
+
+        .modal-box {
+            background: #1a1c20;
+            border: 1.5px solid #323741;
+            border-radius: 20px;
+            padding: 18px;
+            width: 100%;
+            max-width: 390px;
+        }
+
+        .modal-head {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 12px;
+        }
+
+        .modal-head h3 {
+            font-size: 19px;
+            color: #00e65b;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #9ca3af;
+            font-size: 22px;
+            cursor: pointer;
+            padding: 2px 8px;
+        }
+
+        .modal-body {
+            font-size: 16px;
+            color: #e5e7eb;
+            line-height: 1.7;
+            margin-bottom: 14px;
+        }
+
+        .modal-body p {
+            margin-bottom: 8px;
+        }
+    </style>
 </head>
 <body>
-<div class="wrap">
-  <header>
-    <img src="logo.png" alt="تكرم للتوصيل" class="logo">
-    <div><span class="badge">📍 التوصيل ضمن صيدنايا ومعرة صيدنايا</span></div>
-  </header>
+<div class="container">
 
-  <section class="card">
-    <div class="ttl"><span>📞 للطلب السريع (اتصال مباشر)</span></div>
-    <div class="g2">
-      <a href="tel:0986752473" class="call">📞 اتصال بـ لؤي</a>
-      <a href="tel:0980368203" class="call">📞 اتصال بـ عبدالله</a>
-    </div>
-  </section>
+    <header>
+        <img src="logo.png" alt="تكرم للتوصيل" class="logo-img">
+        <div><span class="area-badge">📍 التوصيل ضمن صيدنايا ومعرة صيدنايا</span></div>
+    </header>
 
-  <section class="card">
-    <div class="ttl"><span>📦 شو بدك بالطلب؟</span></div>
-    <div class="fld">
-      <label>نوع الطلب</label>
-      <div class="g2">
-        <button type="button" class="opt tbtn on" onclick="setType(this,'مطعم / أكل 🍔')">🍔 مطعم / أكل</button>
-        <button type="button" class="opt tbtn" onclick="setType(this,'سوبرماركت / أغراض 🛒')">🛒 سوبرماركت</button>
-        <button type="button" class="opt tbtn" onclick="setType(this,'صيدلية / أدوية 💊')">💊 صيدلية</button>
-        <button type="button" class="opt tbtn" onclick="setType(this,'طرد / مشوار خاص 📦')">📦 طرد / مشوار</button>
-      </div>
-    </div>
-    <div class="fld">
-      <label for="orderDetails">تفاصيل الطلب</label>
-      <textarea id="orderDetails" placeholder="اكتب شو بدك بالضبط ومن أي مطعم أو محل..."></textarea>
-    </div>
-  </section>
+    <!-- 1. الاتصال المباشر أول شي -->
+    <section class="card">
+        <div class="section-title"><span>📞 للطلب السريع (اتصال مباشر)</span></div>
+        <div class="grid-2">
+            <a href="tel:0986752473" class="call-btn">📞 اتصال بـ لؤي</a>
+            <a href="tel:0980368203" class="call-btn">📞 اتصال بـ عبدالله</a>
+        </div>
+    </section>
 
-  <section class="card">
-    <div class="ttl"><span>📍 الموقع وبياناتك</span><span class="sub">تُحفظ تلقائياً</span></div>
-    <div class="fld">
-      <label>المنطقة</label>
-      <div class="g2">
-        <button type="button" class="opt abtn on" data-a="صيدنايا" onclick="setArea(this,'صيدنايا')">📍 صيدنايا</button>
-        <button type="button" class="opt abtn" data-a="معرة صيدنايا" onclick="setArea(this,'معرة صيدنايا')">📍 معرة صيدنايا</button>
-      </div>
-    </div>
-    <div class="fld">
-      <label for="customerAddress">العنوان بالتفصيل</label>
-      <input type="text" id="customerAddress" placeholder="الحارة، البناء، الطابق، أقرب علامة...">
-    </div>
-    <div class="gbox">
-      <div class="ghdr">
-        <span style="font-size:16px;font-weight:700">إرفاق موقع GPS (اختياري)</span>
-        <span class="gtag">🔒 مؤقت ولا يُحفظ</span>
-      </div>
-      <button type="button" id="gpsBtn" class="gbtn" onclick="getGps()">📍 تحديد موقعي الحالي (لهالطلب فقط)</button>
-      <div id="gpsSt" class="gst">
-        <span>✔️ تم التقاط الموقع لهالطلب فقط</span>
-        <button type="button" class="gclr" onclick="clearGps()">إلغاء ✕</button>
-      </div>
-    </div>
-    <div class="fld">
-      <label for="customerName">الاسم</label>
-      <input type="text" id="customerName" placeholder="اكتب اسمك">
-    </div>
-    <div class="fld">
-      <label for="customerPhone">رقم الموبايل</label>
-      <input type="tel" id="customerPhone" dir="ltr" style="text-align:right" placeholder="09xxxxxxxx">
-    </div>
-  </section>
+    <!-- 2. تفاصيل الطلب قبل الموقع -->
+    <section class="card">
+        <div class="section-title"><span>📦 شو بدك بالطلب؟</span></div>
+        <div class="field">
+            <label>نوع الطلب</label>
+            <div class="grid-2">
+                <button type="button" class="choice-btn type-opt active" onclick="chooseType(this, 'مطعم / أكل 🍔')">🍔 مطعم / أكل</button>
+                <button type="button" class="choice-btn type-opt" onclick="chooseType(this, 'سوبرماركت / أغراض 🛒')">🛒 سوبرماركت</button>
+                <button type="button" class="choice-btn type-opt" onclick="chooseType(this, 'صيدلية / أدوية 💊')">💊 صيدلية</button>
+                <button type="button" class="choice-btn type-opt" onclick="chooseType(this, 'طرد / مشوار خاص 📦')">📦 طرد / مشوار</button>
+            </div>
+        </div>
+        <div class="field">
+            <label for="orderDetails">تفاصيل الطلب</label>
+            <textarea id="orderDetails" placeholder="اكتب شو بدك بالضبط ومن أي مطعم أو محل..."></textarea>
+        </div>
+    </section>
 
-  <section class="card">
-    <div class="ttl"><span>💬 إرسال الطلب عبر واتساب</span></div>
-    <div class="g2">
-      <button type="button" class="send" onclick="sendWA('963986752473')">💬 إرسال لـ لؤي</button>
-      <button type="button" class="send" onclick="sendWA('963980368203')">💬 إرسال لـ عبدالله</button>
-    </div>
-    <div class="warn">⚠️ ملاحظة: بعد إرسال الطلب على واتساب، يُرجى الاتصال بأحد الرقمين بالأعلى لتأكيد استلام الطلب.</div>
-  </section>
+    <!-- 3. الموقع والبيانات -->
+    <section class="card">
+        <div class="section-title">
+            <span>📍 الموقع وبياناتك</span>
+            <span class="section-note">تُحفظ تلقائياً</span>
+        </div>
 
-  <div class="g2" id="fgrid">
-    <button type="button" id="instBtn" class="fbtn bi" onclick="doInstall()">📲 تثبيت التطبيق</button>
-    <button type="button" class="fbtn bs" onclick="doShare()">🔗 مشاركة التطبيق</button>
-  </div>
+        <div class="field">
+            <label>المنطقة</label>
+            <div class="grid-2">
+                <button type="button" class="choice-btn area-opt active" data-area="صيدنايا" onclick="chooseArea(this, 'صيدنايا')">📍 صيدنايا</button>
+                <button type="button" class="choice-btn area-opt" data-area="معرة صيدنايا" onclick="chooseArea(this, 'معرة صيدنايا')">📍 معرة صيدنايا</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="customerAddress">العنوان بالتفصيل</label>
+            <input type="text" id="customerAddress" placeholder="الحارة، البناء، الطابق، أقرب علامة...">
+        </div>
+
+        <!-- GPS مؤقت لمرة واحدة فقط (لا يُحفظ للمرة التانية) -->
+        <div class="gps-box">
+            <div class="gps-header">
+                <span style="font-size:16px;font-weight:700">إرفاق موقع GPS (اختياري)</span>
+                <span class="gps-tag">🔒 مؤقت ولا يُحفظ</span>
+            </div>
+            <button type="button" id="gpsBtn" class="gps-btn" onclick="captureGps()">📍 تحديد موقعي الحالي (لهالطلب فقط)</button>
+            <div id="gpsStatus" class="gps-status">
+                <span>✔️ تم التقاط الموقع لهالطلب فقط</span>
+                <button type="button" class="gps-clear" onclick="clearTempGps()">إلغاء ✕</button>
+            </div>
+        </div>
+
+        <div class="field">
+            <label for="customerName">الاسم</label>
+            <input type="text" id="customerName" placeholder="اكتب اسمك">
+        </div>
+
+        <div class="field">
+            <label for="customerPhone">رقم الموبايل</label>
+            <input type="tel" id="customerPhone" dir="ltr" style="text-align:right" placeholder="09xxxxxxxx">
+        </div>
+    </section>
+
+    <!-- 4. الإرسال عبر واتساب -->
+    <section class="card">
+        <div class="section-title"><span>💬 إرسال الطلب عبر واتساب</span></div>
+        <div class="grid-2">
+            <button type="button" class="send-btn" onclick="submitOrder('963986752473')">💬 إرسال لـ لؤي</button>
+            <button type="button" class="send-btn" onclick="submitOrder('963980368203')">💬 إرسال لـ عبدالله</button>
+        </div>
+        <div class="notice-box">⚠️ ملاحظة: بعد إرسال الطلب على واتساب، يُرجى الاتصال بأحد الرقمين بالأعلى لتأكيد استلام الطلب.</div>
+    </section>
+
+    <!-- 5. التثبيت والمشاركة -->
+    <div class="grid-2" id="footerGrid">
+        <button type="button" id="installBtn" class="footer-btn btn-install" onclick="triggerInstall()">📲 تثبيت التطبيق</button>
+        <button type="button" class="footer-btn btn-share" onclick="triggerShare()">🔗 مشاركة التطبيق</button>
+    </div>
+
 </div>
 
-<div id="instMod" class="mod" onclick="if(event.target===this)mod('instMod',0)">
-  <div class="mbox">
-    <div class="mh"><h3>📲 تثبيت تطبيق «تكرم»</h3><button class="mx" onclick="mod('instMod',0)">✕</button></div>
-    <div class="mb">
-      <p>• <strong>أندرويد (Chrome):</strong> النقاط الثلاث (⋮) بالأعلى ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
-      <p>• <strong>آيفون (Safari):</strong> زر المشاركة (⬆️) بالأسفل ← «إضافة إلى الشاشة الرئيسية».</p>
+<div id="installModal" class="modal-overlay" onclick="if(event.target===this)toggleModal('installModal', false)">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>📲 تثبيت تطبيق «تكرم»</h3>
+            <button type="button" class="modal-close" onclick="toggleModal('installModal', false)">✕</button>
+        </div>
+        <div class="modal-body">
+            <p>• <strong>أندرويد (Chrome):</strong> النقاط الثلاث (⋮) بالأعلى ← «تثبيت التطبيق» أو «إضافة إلى الشاشة الرئيسية».</p>
+            <p>• <strong>آيفون (Safari):</strong> زر المشاركة (⬆️) بالأسفل ← «إضافة إلى الشاشة الرئيسية».</p>
+        </div>
+        <button type="button" class="send-btn" onclick="toggleModal('installModal', false)">تمام</button>
     </div>
-    <button type="button" class="send" onclick="mod('instMod',0)">تمام</button>
-  </div>
 </div>
 
-<div id="shrMod" class="mod" onclick="if(event.target===this)mod('shrMod',0)">
-  <div class="mbox">
-    <div class="mh"><h3>🔗 مشاركة تطبيق «تكرم»</h3><button class="mx" onclick="mod('shrMod',0)">✕</button></div>
-    <div style="display:flex;flex-direction:column;gap:10px">
-      <button type="button" class="send" onclick="shareWA()">💬 إرسال الرابط عبر واتساب</button>
-      <button type="button" class="fbtn bs" onclick="copyUrl()">📋 <span id="cpyTxt">نسخ رابط التطبيق</span></button>
+<div id="shareModal" class="modal-overlay" onclick="if(event.target===this)toggleModal('shareModal', false)">
+    <div class="modal-box">
+        <div class="modal-head">
+            <h3>🔗 مشاركة تطبيق «تكرم»</h3>
+            <button type="button" class="modal-close" onclick="toggleModal('shareModal', false)">✕</button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px">
+            <button type="button" class="send-btn" onclick="shareToWhatsapp()">💬 إرسال الرابط عبر واتساب</button>
+            <button type="button" class="footer-btn btn-share" onclick="copyAppLink()">📋 <span id="copyLabel">نسخ رابط التطبيق</span></button>
+        </div>
     </div>
-  </div>
 </div>
 
 <script>
-var orderType = 'مطعم / أكل 🍔', area = 'صيدنايا', tempGps = null;
-function $(id){ return document.getElementById(id); }
-function sGet(k){ try{ return localStorage.getItem(k); }catch(e){ return ''; } }
-function sSet(k,v){ try{ localStorage.setItem(k,v); }catch(e){} }
-function mod(id,on){ $(id).className = on ? 'mod open' : 'mod'; }
+    var selectedType = 'مطعم / أكل 🍔';
+    var selectedArea = 'صيدنايا';
+    var tempGps = null;
 
-function setType(btn, t){
-  orderType = t;
-  var bs = document.querySelectorAll('.tbtn');
-  for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
-  btn.classList.add('on');
-}
-function setArea(btn, a){
-  area = a; sSet('tk_area', a);
-  var bs = document.querySelectorAll('.abtn');
-  for(var i=0;i<bs.length;i++) bs[i].classList.remove('on');
-  btn.classList.add('on');
-}
-function clearGps(){
-  tempGps = null;
-  $('gpsSt').className = 'gst';
-  $('gpsBtn').disabled = false;
-  $('gpsBtn').textContent = '📍 تحديد موقعي الحالي (لهالطلب فقط)';
-}
-function getGps(){
-  if(!navigator.geolocation){ alert('جهازك لا يدعم GPS'); return; }
-  $('gpsBtn').disabled = true;
-  $('gpsBtn').textContent = '⏳ جاري تحديد موقعك...';
-  navigator.geolocation.getCurrentPosition(function(p){
-    tempGps = { lat: p.coords.latitude.toFixed(6), lng: p.coords.longitude.toFixed(6) };
-    $('gpsSt').className = 'gst show';
-    $('gpsBtn').textContent = '✅ تم تحديد الموقع لهالطلب فقط';
-  }, function(){
-    clearGps();
-    alert('تعذر تحديد الموقع، تأكد من تفعيل الـ GPS والسماح للمتصفح.');
-  }, { enableHighAccuracy:true, timeout:10000, maximumAge:0 });
-}
-function sendWA(num){
-  var d = $('orderDetails').value.trim();
-  var a = $('customerAddress').value.trim();
-  var n = $('customerName').value.trim();
-  var p = $('customerPhone').value.trim();
-  if(!d){ alert('يرجى كتابة تفاصيل الطلب أولاً'); $('orderDetails').focus(); return; }
-  if(!a && !tempGps){ alert('يرجى كتابة العنوان أو تحديد الموقع عبر GPS'); $('customerAddress').focus(); return; }
-  if(!n){ alert('يرجى كتابة الاسم أولاً'); $('customerName').focus(); return; }
-  if(!p){ alert('يرجى كتابة رقم الموبايل أولاً'); $('customerPhone').focus(); return; }
-  sSet('tk_name', n); sSet('tk_phone', p); sSet('tk_area', area);
-  if(a) sSet('tk_addr', a);
-  var m = '*طلب جديد - تكرم للتوصيل (TEKRAM)*\n-------------------------\n';
-  m += '📌 *نوع الطلب:* ' + orderType + '\n';
-  m += '📝 *التفاصيل:*\n' + d + '\n';
-  m += '🏙️ *المنطقة:* ' + area + '\n';
-  if(a) m += '🏠 *العنوان:* ' + a + '\n';
-  if(tempGps) m += '📍 *موقع GPS:* https://www.google.com/maps?q=' + tempGps.lat + ',' + tempGps.lng + '\n';
-  m += '👤 *الاسم:* ' + n + '\n📞 *الهاتف:* ' + p + '\n-------------------------';
-  clearGps();
-  $('orderDetails').value = '';
-  window.location.href = 'https://api.whatsapp.com/send?phone=' + num + '&text=' + encodeURIComponent(m);
-}
-function doInstall(){
-  if(window.dp){
-    window.dp.prompt();
-    window.dp.userChoice.then(function(r){
-      if(r && r.outcome === 'accepted'){ $('instBtn').classList.add('hide'); $('fgrid').style.gridTemplateColumns='1fr'; }
-      window.dp = null;
-    });
-  } else { mod('instMod', 1); }
-}
-function doShare(){
-  if(navigator.share){
-    navigator.share({ title:'تكرم للتوصيل - TEKRAM', text:'اطلب توصيلك في صيدنايا ومعرة صيدنايا عبر تطبيق تكرم 🚀', url:location.href })
-      .catch(function(e){ if(!e || e.name !== 'AbortError') mod('shrMod', 1); });
-  } else { mod('shrMod', 1); }
-}
-function shareWA(){
-  mod('shrMod', 0);
-  window.location.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent('اطلب توصيلك في صيدنايا ومعرة صيدنايا عبر تطبيق تكرم 🚀\n' + location.href);
-}
-function copyUrl(){
-  if(navigator.clipboard){ navigator.clipboard.writeText(location.href); }
-  $('cpyTxt').textContent = '✔️ تم نسخ الرابط!';
-  setTimeout(function(){ $('cpyTxt').textContent = 'نسخ رابط التطبيق'; mod('shrMod', 0); }, 900);
-}
+    function byId(id) { return document.getElementById(id); }
 
-if(sGet('tk_name')) $('customerName').value = sGet('tk_name');
-if(sGet('tk_phone')) $('customerPhone').value = sGet('tk_phone');
-if(sGet('tk_addr')) $('customerAddress').value = sGet('tk_addr');
-if(sGet('tk_area')){
-  area = sGet('tk_area');
-  var ab = document.querySelectorAll('.abtn');
-  for(var i=0;i<ab.length;i++) ab[i].classList.toggle('on', ab[i].getAttribute('data-a') === area);
-}
-if(window.matchMedia('(display-mode: standalone)').matches || navigator.standalone){
-  $('instBtn').classList.add('hide'); $('fgrid').style.gridTemplateColumns='1fr';
-}
-if('serviceWorker' in navigator){
-  window.addEventListener('load', function(){ navigator.serviceWorker.register('./sw.js', {updateViaCache:'none'}).catch(function(){}); });
-}
+    function readStorage(key) {
+        try { return localStorage.getItem(key) || ''; } catch (e) { return ''; }
+    }
+
+    function writeStorage(key, val) {
+        try { localStorage.setItem(key, val); } catch (e) {}
+    }
+
+    function toggleModal(id, show) {
+        byId(id).className = show ? 'modal-overlay open' : 'modal-overlay';
+    }
+
+    function chooseType(btn, typeText) {
+        selectedType = typeText;
+        var btns = document.querySelectorAll('.type-opt');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+    }
+
+    function chooseArea(btn, areaText) {
+        selectedArea = areaText;
+        writeStorage('tekram_area', areaText);
+        var btns = document.querySelectorAll('.area-opt');
+        for (var i = 0; i < btns.length; i++) btns[i].classList.remove('active');
+        btn.classList.add('active');
+    }
+
+    function clearTempGps() {
+        tempGps = null;
+        byId('gpsStatus').className = 'gps-status';
+        byId('gpsBtn').disabled = false;
+        byId('gpsBtn').textContent = '📍 تحديد موقعي الحالي (لهالطلب فقط)';
+    }
+
+    function captureGps() {
+        if (!navigator.geolocation) {
+            alert('جهازك لا يدعم تحديد الموقع GPS.');
+            return;
+        }
+        byId('gpsBtn').disabled = true;
+        byId('gpsBtn').textContent = '⏳ جاري تحديد موقعك...';
+
+        navigator.geolocation.getCurrentPosition(
+            function (pos) {
+                tempGps = {
+                    lat: pos.coords.latitude.toFixed(6),
+                    lng: pos.coords.longitude.toFixed(6)
+                };
+                byId('gpsStatus').className = 'gps-status show';
+                byId('gpsBtn').textContent = '✅ تم تحديد الموقع لهالطلب فقط';
+            },
+            function () {
+                clearTempGps();
+                alert('تعذر تحديد الموقع، تأكد من تفعيل الـ GPS والسماح للمتصفح.');
+            },
+            { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
+        );
+    }
+
+    function submitOrder(whatsappNumber) {
+        var details = byId('orderDetails').value.trim();
+        var address = byId('customerAddress').value.trim();
+        var name = byId('customerName').value.trim();
+        var phone = byId('customerPhone').value.trim();
+
+        if (!details) { alert('يرجى كتابة تفاصيل الطلب أولاً'); byId('orderDetails').focus(); return; }
+        if (!address && !tempGps) { alert('يرجى كتابة العنوان أو تحديد الموقع عبر GPS'); byId('customerAddress').focus(); return; }
+        if (!name) { alert('يرجى كتابة الاسم أولاً'); byId('customerName').focus(); return; }
+        if (!phone) { alert('يرجى كتابة رقم الموبايل أولاً'); byId('customerPhone').focus(); return; }
+
+        writeStorage('tekram_name', name);
+        writeStorage('tekram_phone', phone);
+        writeStorage('tekram_area', selectedArea);
+        if (address) writeStorage('tekram_address', address);
+
+        var msg = '*طلب جديد - تكرم للتوصيل (TEKRAM)*\n-------------------------\n';
+        msg += '📌 *نوع الطلب:* ' + selectedType + '\n';
+        msg += '📝 *التفاصيل:*\n' + details + '\n';
+        msg += '🏙️ *المنطقة:* ' + selectedArea + '\n';
+        if (address) msg += '🏠 *العنوان:* ' + address + '\n';
+        if (tempGps) msg += '📍 *موقع GPS:* https://www.google.com/maps?q=' + tempGps.lat + ',' + tempGps.lng + '\n';
+        msg += '👤 *الاسم:* ' + name + '\n';
+        msg += '📞 *الهاتف:* ' + phone + '\n-------------------------';
+
+        clearTempGps();
+        byId('orderDetails').value = '';
+
+        window.location.href = 'https://api.whatsapp.com/send?phone=' + whatsappNumber + '&text=' + encodeURIComponent(msg);
+    }
+
+    function triggerInstall() {
+        if (window.deferredPrompt) {
+            window.deferredPrompt.prompt();
+            window.deferredPrompt.userChoice.then(function (choice) {
+                if (choice && choice.outcome === 'accepted') {
+                    byId('installBtn').classList.add('hide');
+                    byId('footerGrid').style.gridTemplateColumns = '1fr';
+                }
+                window.deferredPrompt = null;
+            });
+        } else {
+            toggleModal('installModal', true);
+        }
+    }
+
+    function triggerShare() {
+        if (navigator.share) {
+            navigator.share({
+                title: 'تكرم للتوصيل - TEKRAM',
+                text: 'اطلب توصيلك في صيدنايا ومعرة صيدنايا عبر تطبيق تكرم 🚀',
+                url: location.href
+            }).catch(function (err) {
+                if (!err || err.name !== 'AbortError') toggleModal('shareModal', true);
+            });
+        } else {
+            toggleModal('shareModal', true);
+        }
+    }
+
+    function shareToWhatsapp() {
+        toggleModal('shareModal', false);
+        var txt = 'اطلب توصيلك في صيدنايا ومعرة صيدنايا عبر تطبيق تكرم 🚀\n' + location.href;
+        window.location.href = 'https://api.whatsapp.com/send?text=' + encodeURIComponent(txt);
+    }
+
+    function copyAppLink() {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(location.href).catch(function () {});
+        }
+        byId('copyLabel').textContent = '✔️ تم نسخ الرابط!';
+        setTimeout(function () {
+            byId('copyLabel').textContent = 'نسخ رابط التطبيق';
+            toggleModal('shareModal', false);
+        }, 900);
+    }
+
+    if (readStorage('tekram_name')) byId('customerName').value = readStorage('tekram_name');
+    if (readStorage('tekram_phone')) byId('customerPhone').value = readStorage('tekram_phone');
+    if (readStorage('tekram_address')) byId('customerAddress').value = readStorage('tekram_address');
+    if (readStorage('tekram_area')) {
+        selectedArea = readStorage('tekram_area');
+        var areaBtns = document.querySelectorAll('.area-opt');
+        for (var i = 0; i < areaBtns.length; i++) {
+            areaBtns[i].classList.toggle('active', areaBtns[i].getAttribute('data-area') === selectedArea);
+        }
+    }
+
+    if (window.matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+        byId('installBtn').classList.add('hide');
+        byId('footerGrid').style.gridTemplateColumns = '1fr';
+    }
+
+    if ('serviceWorker' in navigator) {
+        window.addEventListener('load', function () {
+            navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(function () {});
+        });
+    }
 </script>
 </body>
 </html>
