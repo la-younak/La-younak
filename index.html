@@ -6,12 +6,10 @@
     <meta name="theme-color" content="#111214">
     <title>تكرم للتوصيل - TEKRAM</title>
 
-    <!-- ربط ملف التثبيت PWA والأيقونة -->
     <link rel="manifest" href="manifest.json">
     <link rel="icon" type="image/png" href="logo.png">
     <link rel="apple-touch-icon" href="logo.png">
 
-    <!-- خط القاهرة و Tailwind CSS -->
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
     <script src="https://cdn.tailwindcss.com"></script>
 
@@ -192,46 +190,81 @@
         </main>
 
         <!-- التذييل: أزرار التثبيت والمشاركة -->
-        <footer class="mt-5 pb-2 text-center space-y-2.5">
+        <footer class="mt-5 pb-2 text-center">
             <div class="flex gap-2">
-                <!-- زر تثبيت التطبيق (ظاهر دايماً ويختفي فقط داخل التطبيق المثبت) -->
                 <button type="button" id="installAppBtn"
-                    class="flex-1 bg-neon/15 hover:bg-neon/25 text-neon font-bold py-2.5 px-4 rounded-xl border border-neon/40 text-xs transition flex items-center justify-center gap-1.5">
+                    class="flex-1 bg-neon/15 hover:bg-neon/25 active:scale-95 text-neon font-bold py-2.5 px-4 rounded-xl border border-neon/40 text-xs transition flex items-center justify-center gap-1.5">
                     <span>📲</span>
                     <span>تثبيت التطبيق</span>
                 </button>
                 <button type="button" id="shareAppBtn"
-                    class="flex-1 bg-surfaceLight hover:bg-gray-800 text-gray-200 font-semibold py-2.5 px-4 rounded-xl border border-gray-800 text-xs transition flex items-center justify-center gap-1.5">
+                    class="flex-1 bg-surfaceLight hover:bg-gray-800 active:scale-95 text-gray-200 font-semibold py-2.5 px-4 rounded-xl border border-gray-800 text-xs transition flex items-center justify-center gap-1.5">
                     <span>🔗</span>
                     <span>مشاركة التطبيق</span>
                 </button>
-            </div>
-
-            <!-- تعليمات التثبيت اليدوي (تظهر عند الحاجة على آيفون أو متصفح واتساب) -->
-            <div id="installGuide" class="hidden bg-surface border border-neon/30 rounded-xl p-3 text-xs text-gray-300 leading-relaxed text-right">
-                <p class="font-bold text-neon mb-1">📲 طريقة تثبيت «تكرم» على موبايلك:</p>
-                <p>• <strong>أندرويد (Chrome):</strong> اضغط على النقاط الثلاث <strong>(⋮)</strong> أعلى المتصفح ثم اختر <strong>«تثبيت التطبيق»</strong> أو <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
-                <p>• <strong>آيفون (Safari):</strong> اضغط على زر المشاركة <strong>(⬆️)</strong> أسفل الشاشة ثم اختر <strong>«إضافة إلى الشاشة الرئيسية»</strong>.</p>
             </div>
         </footer>
 
     </div>
 
+    <!-- نافذة منبثقة لتعليمات التثبيت -->
+    <div id="installModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-surface border border-neon/40 rounded-2xl p-5 max-w-sm w-full space-y-4 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-neon">📲 تثبيت تطبيق «تكرم»</h3>
+                <button type="button" data-close="installModal" class="text-gray-400 hover:text-white text-lg px-2">✕</button>
+            </div>
+            <div class="text-xs text-gray-300 space-y-2.5 leading-relaxed">
+                <p>• <strong>على أندرويد (Chrome):</strong> اضغط على النقاط الثلاث <strong class="text-white">(⋮)</strong> أعلى المتصفح ثم اختر <strong class="text-neon">«تثبيت التطبيق»</strong> أو <strong class="text-neon">«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+                <p>• <strong>على آيفون (Safari):</strong> اضغط على زر المشاركة <strong class="text-white">(⬆️)</strong> أسفل الشاشة ثم اختر <strong class="text-neon">«إضافة إلى الشاشة الرئيسية»</strong>.</p>
+                <p class="text-[11px] text-gray-400 pt-1">💡 إذا كنت فاتح الرابط من داخل واتساب، افتحه أولاً بمتصفح Chrome أو Safari.</p>
+            </div>
+            <button type="button" data-close="installModal"
+                class="w-full bg-neon text-darkBg font-extrabold py-2.5 rounded-xl text-xs">
+                تمام، فهمت
+            </button>
+        </div>
+    </div>
+
+    <!-- نافذة منبثقة لمشاركة التطبيق (احتياطية إذا المتصفح ما دعم المشاركة المباشرة) -->
+    <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-surface border border-gray-700 rounded-2xl p-5 max-w-sm w-full space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-extrabold text-white">🔗 مشاركة تطبيق «تكرم»</h3>
+                <button type="button" data-close="shareModal" class="text-gray-400 hover:text-white text-lg px-2">✕</button>
+            </div>
+            <button type="button" id="shareWhatsappBtn"
+                class="w-full bg-neon hover:bg-neonDark text-darkBg font-extrabold py-3 rounded-xl text-xs flex items-center justify-center gap-2">
+                <span>💬</span>
+                <span>إرسال رابط التطبيق عبر واتساب</span>
+            </button>
+            <button type="button" id="copyLinkBtn"
+                class="w-full bg-surfaceLight hover:bg-gray-800 border border-gray-700 text-white font-bold py-3 rounded-xl text-xs flex items-center justify-center gap-2">
+                <span>📋</span>
+                <span id="copyLinkText">نسخ رابط التطبيق</span>
+            </button>
+        </div>
+    </div>
+
     <script>
-        // تسجيل Service Worker لتفعيل ميزة تثبيت التطبيق (PWA)
         if ('serviceWorker' in navigator) {
             window.addEventListener('load', () => {
                 navigator.serviceWorker.register('./sw.js').catch(() => {});
             });
         }
 
-        // أرقام المندوبين
+        function safeGet(key) {
+            try { return localStorage.getItem(key); } catch (e) { return null; }
+        }
+        function safeSet(key, val) {
+            try { localStorage.setItem(key, val); } catch (e) {}
+        }
+
         const REPS = {
             luay: { name: 'لؤي', whatsapp: '963986752473' },
             abdullah: { name: 'عبدالله', whatsapp: '963980368203' }
         };
 
-        // مفاتيح الحفظ المحلي (الاسم، الرقم، والعنوان اليدوي فقط — بدون GPS)
         const STORAGE_KEYS = {
             name: 'tekram_customer_name',
             phone: 'tekram_customer_phone',
@@ -258,12 +291,38 @@
         const sendAbdullahBtn = document.getElementById('sendAbdullahBtn');
         const shareAppBtn = document.getElementById('shareAppBtn');
         const installAppBtn = document.getElementById('installAppBtn');
-        const installGuide = document.getElementById('installGuide');
+        const shareWhatsappBtn = document.getElementById('shareWhatsappBtn');
+        const copyLinkBtn = document.getElementById('copyLinkBtn');
+        const copyLinkText = document.getElementById('copyLinkText');
 
-        // استعادة البيانات المحفوظة
-        if (localStorage.getItem(STORAGE_KEYS.name)) nameInput.value = localStorage.getItem(STORAGE_KEYS.name);
-        if (localStorage.getItem(STORAGE_KEYS.phone)) phoneInput.value = localStorage.getItem(STORAGE_KEYS.phone);
-        if (localStorage.getItem(STORAGE_KEYS.address)) addressInput.value = localStorage.getItem(STORAGE_KEYS.address);
+        // فتح وإغلاق النوافذ المنبثقة
+        function openModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.remove('hidden');
+            el.classList.add('flex');
+        }
+        function closeModal(id) {
+            const el = document.getElementById(id);
+            if (!el) return;
+            el.classList.add('hidden');
+            el.classList.remove('flex');
+        }
+
+        document.querySelectorAll('[data-close]').forEach(btn => {
+            btn.addEventListener('click', () => closeModal(btn.dataset.close));
+        });
+        ['installModal', 'shareModal'].forEach(id => {
+            const modal = document.getElementById(id);
+            modal.addEventListener('click', (e) => {
+                if (e.target === modal) closeModal(id);
+            });
+        });
+
+        // استعادة البيانات المحفوظة (الاسم، الهاتف، العنوان اليدوي فقط)
+        if (safeGet(STORAGE_KEYS.name)) nameInput.value = safeGet(STORAGE_KEYS.name);
+        if (safeGet(STORAGE_KEYS.phone)) phoneInput.value = safeGet(STORAGE_KEYS.phone);
+        if (safeGet(STORAGE_KEYS.address)) addressInput.value = safeGet(STORAGE_KEYS.address);
 
         // اختيار نوع الطلب
         orderTypeBtns.forEach(btn => {
@@ -288,7 +347,6 @@
             gpsText.textContent = 'تحديد موقعي الحالي (لهالطلب فقط)';
         }
 
-        // التقاط الـ GPS مؤقتاً بدون حفظ
         gpsBtn.addEventListener('click', () => {
             if (!navigator.geolocation) {
                 alert('عذراً، جهازك أو المتصفح لا يدعم تحديد الموقع GPS.');
@@ -325,80 +383,4 @@
         clearGpsBtn.addEventListener('click', resetGps);
 
         // إرسال الطلب عبر واتساب
-        function sendOrder(rep) {
-            if (!form.reportValidity()) return;
-
-            const name = nameInput.value.trim();
-            const phone = phoneInput.value.trim();
-            const address = addressInput.value.trim();
-            const details = detailsInput.value.trim();
-
-            localStorage.setItem(STORAGE_KEYS.name, name);
-            localStorage.setItem(STORAGE_KEYS.phone, phone);
-            localStorage.setItem(STORAGE_KEYS.address, address);
-
-            let message = `*طلب جديد - تكرم للتوصيل (TEKRAM)*\n`;
-            message += `-------------------------\n`;
-            message += `📌 *نوع الطلب:* ${selectedOrderType}\n`;
-            message += `👤 *الاسم:* ${name}\n`;
-            message += `📞 *الهاتف:* ${phone}\n`;
-            message += `🏠 *العنوان:* ${address}\n`;
-
-            if (currentTempGps) {
-                message += `📍 *موقع GPS:* https://www.google.com/maps?q=${currentTempGps.lat},${currentTempGps.lng}\n`;
-            }
-
-            message += `📝 *التفاصيل:*\n${details}\n`;
-            message += `-------------------------`;
-
-            window.open(`https://wa.me/${rep.whatsapp}?text=${encodeURIComponent(message)}`, '_blank');
-
-            resetGps();
-            detailsInput.value = '';
-        }
-
-        sendLuayBtn.addEventListener('click', () => sendOrder(REPS.luay));
-        sendAbdullahBtn.addEventListener('click', () => sendOrder(REPS.abdullah));
-
-        // مشاركة التطبيق
-        shareAppBtn.addEventListener('click', async () => {
-            const currentUrl = window.location.href;
-            const shareData = {
-                title: 'تكرم للتوصيل - TEKRAM',
-                text: 'اطلب توصيلك بأسرع وقت عبر تطبيق تكرم 🚀',
-                url: currentUrl
-            };
-
-            if (navigator.share) {
-                try { await navigator.share(shareData); } catch (e) {}
-            } else {
-                try {
-                    await navigator.clipboard.writeText(currentUrl);
-                    alert('تم نسخ رابط التطبيق بنجاح!');
-                } catch (e) {
-                    alert('رابط التطبيق: ' + currentUrl);
-                }
-            }
-        });
-
-        // منطق زر تثبيت التطبيق الذكي (PWA)
-        let deferredPrompt = null;
-
-        // إخفاء الزر تلقائياً فقط إذا الزبون فاتح التطبيق المثبّت أصلاً
-        const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-        if (isStandalone) {
-            installAppBtn.classList.add('hidden');
-        }
-
-        window.addEventListener('beforeinstallprompt', (e) => {
-            e.preventDefault();
-            deferredPrompt = e;
-        });
-
-        window.addEventListener('appinstalled', () => {
-            installAppBtn.classList.add('hidden');
-            installGuide.classList.add('hidden');
-            deferredPrompt = null;
-        });
-
-        installAppBtn.addEventListener('click', async
+        functio
